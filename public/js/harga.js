@@ -16,6 +16,14 @@ function hitungRincianBrowser(keranjang) {
 
   return { subtotal, pajak, biaya_layanan: BIAYA_LAYANAN, total };
 }
+function diskonMahasiswaBrowser(keranjang, nim) {
+  // Diskon 10% untuk mahasiswa dengan NIM valid (15 digit angka)
+  if (String(nim).length !== 15 || !/^\d+$/.test(nim)) {
+    throw new Error("NIM tidak valid. Harus 15 digit angka.");
+  }
+  const subtotal = keranjang.reduce((jml, item) => jml + item.harga * item.jumlah, 0);
+  return Math.round(subtotal * 0.1); // diskon 10%
+}
 
 function formatRupiah(angka) {
   return "Rp" + Number(angka).toLocaleString("id-ID");
